@@ -66,6 +66,7 @@ User Function GQLSERVICE() as logical
         else
             oExecutor := custom.backoffice.graphql.GqlExecutor():new(oSchema, oDict, custom.backoffice.graphql.GqlQueryBuilder():new(oConfig), oAccess, oFieldHooks)
             oResult := oExecutor:execute(cQuery)
+            oResult := GqlMaybeParquet(oPeekDoc, oResult)
         endif
     elseif !empty(cSdkTable)
         if oSchema:getType(upper(alltrim(cSdkTable))) == nil
@@ -86,3 +87,84 @@ User Function GQLSERVICE() as logical
     oRest:setStatusResponse(200, oResult:toJson())
 
 Return .T.
+
+Static Function GqlMaybeParquet(oDoc as Json, oResult as Json) as Json
+    local lParquet := .F. as logical
+    local cNome := "" as character
+    local cFmt := "" as character
+    local nI := 0 as numeric
+    local nJ := 0 as numeric
+    local aDefs := {} as array
+    local aSel := {} as array
+    local oField := Nil as Json
+    local oArgs := Nil as Json
+    local oData := Nil as Json
+    local aChaves := {} as array
+    local aRows := {} as array
+    local cJson := "" as character
+    local cPath := "" as character
+    local oOut := Nil as Json
+
+    if oResult == nil .or. oResult["errors"] != nil .or. oDoc == nil
+        return oResult
+    endif
+    aDefs := oDoc["definitions"]
+    if valtype(aDefs) != "A" .or. len(aDefs) == 0
+        return oResult
+    endif
+    aSel := aDefs[1]["selectionSet"]
+    if valtype(aSel) != "A"
+        return oResult
+    endif
+    for nI := 1 to len(aSel)
+        oField := aSel[nI]
+        oArgs := oField["arguments"]
+        if valtype(oArgs) == "J"
+            if oArgs["format"] != nil
+                cFmt := lower(alltrim(cValToChar(oArgs["format"]["value"])))
+                if cFmt == "parquet"
+                    lParquet := .T.
+                endif
+            endif
+            if empty(cNome)
+                if oArgs["name"] != nil
+                    cNome := alltrim(cValToChar(oArgs["name"]["value"]))
+                elseif oArgs["nome"] != nil
+                    cNome := alltrim(cValToChar(oArgs["nome"]["value"]))
+                endif
+            endif
+        endif
+    next nI
+    if !lParquet
+        return oResult
+    endif
+    oData := oResult["data"]
+    if valtype(oData) != "J"
+        return custom.backoffice.graphql.GqlErrors():single("exportacao parquet sem dados")
+    endif
+    aChaves := oData:GetNames()
+    if len(aChaves) != 1
+        return custom.backoffice.graphql.GqlErrors():single("exporte uma tabela por consulta")
+    endif
+    aRows := oData[aChaves[1]]
+    if valtype(aRows) != "A" .or. len(aRows) == 0
+        return custom.backoffice.graphql.GqlErrors():single("resultado vazio para parquet")
+    endif
+    cJson := "["
+    for nJ := 1 to len(aRows)
+        if nJ > 1
+            cJson += ","
+        endif
+        cJson += aRows[nJ]:toJson()
+    next nJ
+    cJson += "]"
+    cPath := U_PQGERA(cJson, cNome)
+    if empty(cPath)
+        return custom.backoffice.graphql.GqlErrors():single("falha ao gerar parquet")
+    endif
+    oOut := JsonObject():New()
+    oOut["data"] := JsonObject():New()
+    oOut["data"]["parquet"] := cPath
+    oOut["data"]["linhas"] := len(aRows)
+    oOut["data"]["status"] := "ok"
+return oOut

@@ -1,0 +1,58 @@
+"""
+Teste TIR — exportacao GraphQL para Parquet (format:"parquet")
+"""
+from contrib.tir import Webapp
+import json
+import time
+import urllib.parse
+
+
+class TestGraphQLParquetExport:
+    def setup_class(self):
+        self.client = Webapp("totvs.rest")
+        self.client.logon()
+
+    def teardown_class(self):
+        self.client.close()
+
+    def _query(self, gql):
+        result = self.client.http_get("/graphql?query=" + urllib.parse.quote_plus(gql))
+        assert result.status_code == 200
+        return json.loads(result.text)
+
+    def test_export_ok_matches_json_count(self):
+        suffix = str(int(time.time()))
+        filtro = 'filter: [{field: "A1_COD", op: "eq", value: "000001"}]'
+        gql_json = '{ SA1(limit: 5, ' + filtro + ') { A1_COD A1_NOME } }'
+        gql_pq = '{ SA1(limit: 5, format: "parquet", name: "tir_gql_ok_' + suffix + '", ' + filtro + ') { A1_COD A1_NOME } }'
+        data_json = self._query(gql_json)
+        data_pq = self._query(gql_pq)
+        assert "errors" not in data_pq
+        assert data_pq["data"]["status"] == "ok"
+        assert data_pq["data"]["linhas"] == len(data_json["data"]["SA1"])
+        assert data_pq["data"]["parquet"].endswith(".parquet")
+
+    def test_filter_and_pagination_respected(self):
+        suffix = str(int(time.time()))
+        gql_json = '{ SA1(limit: 3, offset: 1) { A1_COD A1_NOME } }'
+        gql_pq = '{ SA1(limit: 3, offset: 1, format: "parquet", name: "tir_gql_page_' + suffix + '") { A1_COD A1_NOME } }'
+        data_json = self._query(gql_json)
+        data_pq = self._query(gql_pq)
+        rows_json = data_json["data"]["SA1"]
+        assert "errors" not in data_pq
+        assert len(rows_json) <= 3
+        assert data_pq["data"]["linhas"] == len(rows_json)
+
+    def test_deny_field_blocks_export(self):
+        suffix = str(int(time.time()))
+        gql = '{ SA1(limit: 1, format: "parquet", name: "tir_gql_deny_' + suffix + '") { A1_COD A1_SENHA } }'
+        data = self._query(gql)
+        assert "errors" in data
+        assert data.get("data", {}).get("parquet") is None
+
+    def test_invalid_name_returns_error(self):
+        suffix = str(int(time.time()))
+        gql = '{ SA1(limit: 1, format: "parquet", name: "../bad_' + suffix + '") { A1_COD } }'
+        data = self._query(gql)
+        assert "errors" in data
+        assert data.get("data", {}).get("parquet") is None
