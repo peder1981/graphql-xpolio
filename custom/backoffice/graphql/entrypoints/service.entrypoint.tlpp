@@ -103,6 +103,8 @@ Static Function GqlMaybeParquet(oDoc as Json, oResult as Json) as Json
     local aRows := {} as array
     local cJson := "" as character
     local cPath := "" as character
+    local cArq := "" as character
+    local nPos := 0 as numeric
     local oOut := Nil as Json
 
     if oResult == nil .or. oResult["errors"] != nil .or. oDoc == nil
@@ -162,9 +164,11 @@ Static Function GqlMaybeParquet(oDoc as Json, oResult as Json) as Json
     if empty(cPath)
         return custom.backoffice.graphql.GqlErrors():single("falha ao gerar parquet")
     endif
+    nPos := Max(RAt("\", cPath), RAt("/", cPath))
+    cArq := SubStr(cPath, nPos + 1)
     oOut := JsonObject():New()
     oOut["data"] := JsonObject():New()
-    oOut["data"]["parquet"] := cPath
+    oOut["data"]["parquet"] := cArq
     oOut["data"]["linhas"] := len(aRows)
     oOut["data"]["status"] := "ok"
 return oOut
