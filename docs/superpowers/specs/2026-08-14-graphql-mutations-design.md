@@ -22,7 +22,7 @@ escrita via `FWFormModel` (MVC). Decisão tomada neste spec: **SQL raw**
 valores sempre escapados via `EscapeValue()`), não MVC. Motivo: MVC exige
 um model por rotina, incompatível com a abordagem genérica
 dicionário-orientada que todo o Core Engine já usa para leitura. O custo
-aceito conscientemente: nenhuma validação automática (SX7
+aceito conscientemente: nenhuma validação automática do dicionário (SX7
 triggers, regras de negócio de rotina) roda no caminho de escrita — só o
 que este spec define explicitamente (obrigatoriedade/tipo/tamanho do SX3).
 
@@ -38,7 +38,7 @@ Um caminho de escrita GraphQL capaz de:
    valor enviado pelo cliente) e `D_E_L_E_T_ = ' '` nas condições de
    update/delete.
 4. Aplicar exclusão como soft-delete (`D_E_L_E_T_ = '*'`), consistente com
-   o resto e com o filtro que toda query já aplica.
+   o resto do ERP e com o filtro que toda query já aplica.
 5. Devolver o registro afetado reaproveitando o caminho de leitura já
    existente (`GqlExecutor`), moldado pelo selection set pedido na
    mutation — sem duplicar lógica de seleção de campos.

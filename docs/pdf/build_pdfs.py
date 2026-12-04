@@ -48,14 +48,14 @@ DOCUMENTS = [
         "id": "documentacao-tecnica",
         "title": "Motor Core GraphQL",
         "doc_type": "Documentação Técnica",
-        "subtitle": "Motor Core GraphQL para Protheus — arquitetura, "
+        "subtitle": "Motor Core GraphQL — arquitetura, "
                     "implementação, configuração e operação",
         "sources": ["architecture.md", "manual-implementacao.md"],
         "intro": (
             "Este documento consolida a documentação técnica do Motor Core "
-            "GraphQL para Protheus: arquitetura interna do motor, pipeline "
+            "GraphQL: arquitetura interna do motor, pipeline "
             "de requisição, modelo de mutations e o passo a passo completo "
-            "de implantação, configuração e operação em ambiente Protheus."
+            "de implantação, configuração e operação em ambiente do ERP."
         ),
     },
     {
@@ -63,11 +63,11 @@ DOCUMENTS = [
         "title": "Motor Core GraphQL",
         "doc_type": "Manual do Usuário",
         "subtitle": "Guia de utilização da API GraphQL exposta pelo "
-                    "Motor Core GraphQL para Protheus",
+                    "Motor Core GraphQL",
         "sources": ["como-comecar.md", "manual-utilizacao.md"],
         "intro": (
             "Este manual orienta usuários e desenvolvedores no uso do Motor "
-            "Core GraphQL para Protheus: como colocar o serviço no ar, "
+            "Core GraphQL: como colocar o serviço no ar, "
             "executar consultas, mutations e introspecção, e interpretar "
             "erros e limitações da API."
         ),
@@ -76,7 +76,7 @@ DOCUMENTS = [
         "id": "arquitetura",
         "title": "Arquitetura",
         "doc_type": "Documentação Técnica",
-        "subtitle": "Arquitetura interna do Motor Core GraphQL para Protheus",
+        "subtitle": "Arquitetura interna do Motor Core GraphQL",
         "sources": ["architecture.md"],
         "intro": "Arquitetura interna do motor, pipeline de requisição e "
                  "modelo de mutations.",
@@ -86,7 +86,7 @@ DOCUMENTS = [
         "title": "Como Começar",
         "doc_type": "Guia Rápido",
         "subtitle": "Guia rápido para colocar o Motor Core GraphQL "
-                    "para Protheus em funcionamento",
+                    "em funcionamento",
         "sources": ["como-comecar.md"],
         "intro": "Guia rápido de início: compilar, implantar e executar a "
                  "primeira consulta em poucos minutos.",
@@ -104,10 +104,10 @@ DOCUMENTS = [
         "title": "Manual de Implementação",
         "doc_type": "Manual Técnico",
         "subtitle": "Instalação, configuração e operação do Motor Core "
-                    "GraphQL em ambiente Protheus",
+                    "GraphQL em ambiente do ERP",
         "sources": ["manual-implementacao.md"],
         "intro": "Guia completo para quem vai instalar, configurar e operar "
-                 "o motor GraphQL em um ambiente Protheus.",
+                 "o motor GraphQL em um ambiente do ERP.",
     },
     {
         "id": "manual-utilizacao",

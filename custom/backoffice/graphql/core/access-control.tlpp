@@ -89,7 +89,7 @@ method isFieldAllowed(cTable as character, cField as character) as logical class
         "mutations": true -> nega. Um usuário pode estar em mais de um
         grupo (GqlAuthContext:getUserGroups()) - basta UM grupo liberar
         para autorizar (OR entre grupos, sem replicar a priorização de
-        grupo nativa - USR_PRIORIZA - fora de escopo deste
+        grupo nativa do ERP - USR_PRIORIZA - fora de escopo deste
         sub-projeto).
 /@*/
 method isUserAllowed(cTable as character, cOperation as character) as logical class GqlAccessControl

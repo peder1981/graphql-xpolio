@@ -22,10 +22,10 @@ queries quanto para mutations. SDK, console X-Polio e hooks de campo
 continuam fora de escopo.
 
 **Decisão de arquitetura:** reaproveitar a autenticação nativa do
-(`Security=1` no `[HTTPREST]`, Basic Auth contra usuário RM real)
+ERP (`Security=1` no `[HTTPREST]`, Basic Auth contra usuário RM real)
 em vez de um esquema próprio (token/JWT customizado). Motivo: é o mesmo
 mecanismo que os endpoints oficiais `/api/framework/v1/*` já usam
-(confirmado via documentação indexada), testado pela própria sem
+(confirmado via documentação indexada), testado pelo próprio fornecedor, sem
 superfície nova para manter. Custo aceito: liga autenticação para
 **todos** os REST endpoints do appserver, não só o GraphQL — decisão
 tomada com o operador antes deste spec, dado o impacto compartilhado.
@@ -38,7 +38,7 @@ tomada com o operador antes deste spec, dado o impacto compartilhado.
    usuário, além da deny-list estrutural (tabela/campo) e da allow-list de
    mutation já existentes — as três se combinam, nenhuma isolada é
    suficiente.
-3. Autorização por usuário é por **grupo ** (SU quando aplicável,
+3. Autorização por usuário é por **grupo** (SU quando aplicável,
    ou o grupo do usuário retornado por `GetUserId()`/`RetCodUsr()`), não
    por usuário individual — evita uma lista de exceções por pessoa.
 4. Erro de autorização (usuário autenticado mas sem permissão) é
@@ -165,7 +165,7 @@ usuário-senha em `tests/contrib/tir.py`.
 Confirmados ao vivo contra o container `protheus-graphql`/`protheus-compile`:
 
 1. **Security=1 trava neste ambiente de teste.** Ligar `[HTTPREST]
-   Security=1` faz o próprio pipeline nativo
+   Security=1` faz o próprio pipeline nativo do servidor
    (`FWUserAccount`/`MPUSERFORMMODEL`) responder HTTP 500 antes de
    `GQLSERVICE` rodar, para qualquer usuário — o dicionário de
    empresa/usuário deste container é minimalista demais (sem SM0

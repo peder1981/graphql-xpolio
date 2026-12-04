@@ -247,7 +247,7 @@ inválidos numa mutation) podem vir juntos na mesma lista `errors`.
 - **Não gera chave automaticamente**: você sempre informa o valor de
   `A1_COD` (ou equivalente) no `create` — não há numeração automática via
   SX5.
-- **Não roda validações de negócio **: apenas obrigatoriedade,
+- **Não roda validações de negócio**: apenas obrigatoriedade,
   tipo e tamanho (do SX3) são verificados. Regras de rotina, triggers e
   fórmulas de validação do cadastro padrão não são executadas.
 - **Não faz mutations em lote**: cada chamada de `create`/`update`/

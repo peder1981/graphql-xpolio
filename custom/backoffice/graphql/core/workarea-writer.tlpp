@@ -9,12 +9,12 @@ namespace custom.backoffice.graphql
 @since 3.2.0
 @desc GqlWorkareaWriter - substitui o GqlMutationBuilder (SQL bruto) como
       mecanismo de escrita das mutations GraphQL. Escreve pelo caminho
-      nativo de workarea o mesmo dos programas padrão:
+      nativo de workarea, o mesmo dos programas padrão:
       RecLock(cTable,.T.) para inclusão, DbSetOrder(1)+dbSeek para
       posicionar pela chave primária e RecLock(cTable,.F.) para alteração
       e soft-delete, sempre fechando com MsUnlock().
 
-      Rationale (validado com no plano desta versão):
+      Rationale (validado com o fornecedor no plano desta versão):
        1. O caminho SQL anterior (FWExecStatement+TCSqlExec) travava o
           appserver na inclusão e devolvia "Write failed" no update/delete
           (I/O de workarea é portável identicamente para Oracle; SQL direto

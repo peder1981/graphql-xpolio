@@ -6,7 +6,7 @@ executar sua primeira consulta em poucos minutos.
 ## O que é este projeto
 
 Um servidor GraphQL nativo em X-Polio que expõe o dicionário de dados do
-(tabelas SX2/SX3, relacionamentos SX9) como um schema GraphQL
+ERP (tabelas SX2/SX3, relacionamentos SX9) como um schema GraphQL
 **dinâmico** — nenhum tipo é escrito à mão. Toda tabela liberada aparece
 automaticamente como um tipo consultável, com seus campos reais.
 

@@ -8,7 +8,7 @@ Sub-projeto: 6 de 6 (Core Engine -> Mutations -> Auth -> Field Hooks -> SDK Gene
 
 O roteiro original (specs dos sub-projetos 1-5) chamava este ultimo item
 de "Console X-Polio", nome que aponta para o design system Angular da
-(@X-Polio/ng-components). Decisao tomada com o operador antes deste
+biblioteca (@X-Polio/ng-components). Decisao tomada com o operador antes deste
 spec: construir uma pagina HTML/CSS/JS estatica, sem framework, em vez
 de um app Angular completo com X-Polio de verdade. Motivo: a
 funcionalidade real que um "console de administracao/exploracao" precisa
@@ -18,7 +18,7 @@ build inteira nova (npm, Angular CLI, @X-Polio/ng-components) para uma
 entrega ordens de magnitude maior sem ganho funcional proporcional. A
 pagina reaproveita 100% os endpoints REST que os sub-projetos 1, 5 e o
 proprio motor de leitura ja expoem, sem nenhum endpoint novo no lado do
-.
+servidor.
 
 ## Objetivo
 
@@ -79,7 +79,7 @@ vez de um `value` real - um clique em "Executar" sem digitar nada mandava
 `query=""` para o servidor, que (por nao ser tratado como "sem query")
 caia no ramo de `schemaNames()` do entrypoint em vez de mostrar um erro
 claro. Corrigido dando ao `<textarea>` um `value` real (nao so
-`placeholder`). Nao mudou nada no lado - o comportamento do
+`placeholder`). Nao mudou nada no lado do servidor - o comportamento do
 entrypoint para `query=""` continua o mesmo de antes deste sub-projeto.
 
 ## Dependencias para sub-projetos seguintes

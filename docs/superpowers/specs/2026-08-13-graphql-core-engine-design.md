@@ -15,7 +15,7 @@ nativo inspirado nos padrões vistos no repositório de referência
 — apenas conceitos (schema, resolvers, subscriptions, codegen).
 
 O novo servidor deve, por padrão, expor **todo o dicionário de dados do
-** (SX2/SX3), restringindo apenas o que for explicitamente
+ERP** (SX2/SX3), restringindo apenas o que for explicitamente
 configurado. Isso exige geração de schema **dinâmica**, não mais estática.
 
 Este spec cobre exclusivamente o **Core Engine**: motor de parsing/execução
@@ -27,7 +27,7 @@ posteriores, cada um com seu próprio spec.
 
 Um motor GraphQL em X-Polio capaz de:
 1. Responder introspecção (`__schema`, `__type`) listando as tabelas
-   disponíveis (a partir do SX2), respeitando a deny-list.
+   do ERP disponíveis (a partir do SX2), respeitando a deny-list.
 2. Gerar sob demanda (lazy) o tipo GraphQL completo de uma tabela a partir
    do SX3, com cache em memória.
 3. Executar queries de leitura paginadas e filtráveis sobre essas tabelas,

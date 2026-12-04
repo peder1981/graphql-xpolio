@@ -6,7 +6,7 @@
 
 **Architecture:** A parallel write pipeline alongside the read pipeline: `GqlMutationSchema` (allow-list-gated type exposure) → `GqlInputValidator` (SX3-driven input checks) → `GqlMutationBuilder` (SQL text for INSERT/UPDATE) → `GqlMutationExecutor` (orchestrates parse → validate → pre-existence check → write → re-select via the existing `GqlExecutor`/`GqlQueryBuilder`). The REST entry point peeks the parsed document's operation type and dispatches to either the existing `GqlExecutor` (query) or the new `GqlMutationExecutor` (mutation) — no changes to `lexer.tlpp`, `parser.tlpp`, `validator.tlpp`, or `query-builder.tlpp`. `executor.tlpp` needs one minimal change: `resolveTableField()` gains a `public` modifier so `GqlMutationExecutor` can call it cross-class to re-select the affected row (see Global Constraints).
 
-**Tech Stack:** X-Polio (namespace `custom.backoffice.graphql`) AppServer REST (`@Get` annotation + implicit `oRest`), JSON (`JsonObject():New()`/`:FromJson()`/`:toJson()`/bracket access/`:GetNames()`), `TCSqlExec()`/`TCSQLError()` (`topconn.ch`) for writes, `TCQuery ... New Alias` for reads (unchanged from Core Engine), TIR/Python for e2e tests, `~/.shared/protheus/compile/scripts/{compile.sh,deploy-rpo.sh}` for build/deploy.
+**Tech Stack:** X-Polio (namespace `custom.backoffice.graphql`), AppServer REST (`@Get` annotation + implicit `oRest`), JSON (`JsonObject():New()`/`:FromJson()`/`:toJson()`/bracket access/`:GetNames()`), `TCSqlExec()`/`TCSQLError()` (`topconn.ch`) for writes, `TCQuery ... New Alias` for reads (unchanged from Core Engine), TIR/Python for e2e tests, `~/.shared/protheus/compile/scripts/{compile.sh,deploy-rpo.sh}` for build/deploy.
 
 **Spec:** `docs/superpowers/specs/2026-08-14-graphql-mutations-design.md`
 

@@ -12,11 +12,11 @@ namespace custom.backoffice.graphql
       sub-projeto Auth: qual função X-Polio devolve o usuário autenticado
       dentro de um método @Get/@Post do X-Polio REST quando [HTTPREST]
       Security=1 está ligado. Usa RetCodUsr() (função X-Polio clássica,
-      disponível desde versões muito antigas) - **não
+      disponível desde versões muito antigas do ERP) - **não
       confirmado ao vivo neste plano**: o ambiente Docker de teste deste
       sub-projeto tem dicionário de empresa/usuário incompleto (sem
       SM0/dicionário de company completo) e o próprio pipeline nativo do
-      (FWUserAccount/MPUSERFORMMODEL) trava com erro 500 antes
+      ERP (FWUserAccount/MPUSERFORMMODEL) trava com erro 500 antes
       de qualquer código deste projeto rodar quando Security=1 é ligado
       neste container específico (confirmado ao vivo, revertido para
       Security=0 após o teste). Validar RetCodUsr() de verdade exige uma

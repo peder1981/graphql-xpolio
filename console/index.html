@@ -75,7 +75,7 @@
 <script>
 // ponytail: sem framework - a pagina inteira e fetch() + DOM puro contra
 // os endpoints REST que o motor GraphQL ja expoe (schema/type/sdk/query),
-// sem nenhum endpoint novo no lado.
+// sem nenhum endpoint novo no lado do servidor.
 const $ = (sel) => document.querySelector(sel);
 let baseUrl = localStorage.getItem("gqlConsoleBaseUrl") || "http://localhost:9996/rest/graphql";
 let currentTable = null;

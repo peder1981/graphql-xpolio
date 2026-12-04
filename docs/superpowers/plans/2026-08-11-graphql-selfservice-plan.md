@@ -8,7 +8,7 @@
 
 **Tech Stack:**
 - **Language:** X-Polio (`.tlpp`) with `#include "tlpp-core.th"` + `#include "totvs.ch"`
-- **Config parsing:** `GetIniKey()` / `GetIniSection()` from framework
+- **Config parsing:** `GetIniKey()` / `GetIniSection()` from the framework
 - **Dictionary queries:** `FWExecStatement` against SX3 table
 - **HTTP serving:** `FWSetHeader()` + `FWPrintHTML()` for HTML endpoints
 - **Testing:** TIR (Python `.tir`) with `contrib.tir.Webapp`
@@ -24,7 +24,7 @@
 - **No GetMV/Pergunte in loops:** Never call `GetMV()`, `SuperGetMV()`, or `Pergunte()` inside loops
 - **No ConOut:** Use `FWLogMsg()` for logging, never `ConOut()`
 - **Namespace:** `custom.backoffice.graphql` for all new classes and functions
-- **naming:** lowercase with dots, no underscores in file names, PascalCase classes, camelCase methods
+- **Naming:** lowercase with dots, no underscores in file names, PascalCase classes, camelCase methods
 - **Entry point naming:** File name must match the EP name exactly, lowercase with dots, `.tlpp` extension. The `U_` prefix is implicit
 - **ProtheusDOC:** Every function/method must include `/*/{Protheus.doc}` block
 - **No CDN:** Playground HTML must be fully self-contained (inline CSS/JS, no external dependencies)
@@ -87,7 +87,7 @@ docs/
 
 **Config parsing logic:**
 - Use `GetIniKey("GraphQL", cKey, cDefault, cIniFile)` to read values
-- cIniFile: use `GetSVars():cIniFile` or fallback to empty string (reads current appserver.ini)
+- cIniFile: use `GetSVars():cIniFile` or fallback to empty string (the framework reads current appserver.ini)
 - Module keys discovered by scanning keys matching `module.*.table`
 - For each module key found, extract the module name (e.g., "customer" from "module.customer.table")
 
@@ -1705,7 +1705,7 @@ Write `docs/api-reference.md` with:
 
 Campos expostos:
 
-| Campo GraphQL | Campo | Tipo | Descricao          |
+| Campo GraphQL | Campo no ERP | Tipo | Descricao          |
 |---------------|---------------|------|-----------|
 | `codigo` | A1_COD | String | Codigo unico do cliente |
 | `nome` | A1_NOME | String | Razao social / nome do cliente |
@@ -1728,7 +1728,7 @@ Operacoes:
 
 Campos expostos:
 
-| Campo GraphQL | Campo | Tipo | Descricao          |
+| Campo GraphQL | Campo no ERP | Tipo | Descricao          |
 |---------------|---------------|------|-----------|
 | `codigo` | B1_COD | String | Codigo unico do produto |
 | `descricao` | B1_DESC | String | Descricao do produto |
@@ -1747,7 +1747,7 @@ Operacoes:
 
 Campos expostos:
 
-| Campo GraphQL | Campo | Tipo | Descricao          |
+| Campo GraphQL | Campo no ERP | Tipo | Descricao          |
 |---------------|---------------|------|-----------|
 | `numero` | C5_NUM | String | Numero da nota fiscal |
 | `emissao` | C5_EMISSAO | String | Data de emissao (formato YYYY-MM-DD) |

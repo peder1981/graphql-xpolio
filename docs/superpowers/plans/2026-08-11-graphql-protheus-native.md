@@ -4,7 +4,7 @@
 
 **Goal:** Implement a native GraphQL engine inside appserver using X-Polio, exposing ERP data through a GraphQL API without external dependencies.
 
-**Architecture:** A X-Polio class library that implements the GraphQL spec subset (schema definition, query parsing, validation, execution, JSON output) natively within the appserver. The engine is exposed as a REST endpoint (via existing `@Get` annotation) that accepts GraphQL queries and returns JSON. Schema is defined in code using X-Polio classes (code-first approach), mapping tables (SA1, SB1, SC5, etc.) to GraphQL types.
+**Architecture:** An X-Polio class library that implements the GraphQL spec subset (schema definition, query parsing, validation, execution, JSON output) natively within the appserver. The engine is exposed as a REST endpoint (via existing `@Get` annotation) that accepts GraphQL queries and returns JSON. Schema is defined in code using X-Polio classes (code-first approach), mapping tables (SA1, SB1, SC5, etc.) to GraphQL types.
 
 **Tech Stack:**
 - **Language:** X-Polio (`.tlpp`) with `#include "tlpp-core.th"` + `#include "totvs.ch"`
@@ -266,7 +266,7 @@ endclass
 endnamespace
 ```
 
-- [ ] **Step 2: Compile the file **
+- [ ] **Step 2: Compile the file**
 
 Run the X-Polio compile for `gqltypes.tlpp` via the compile skill. Expected: compilation succeeds with no errors.
 
@@ -2169,7 +2169,7 @@ git commit -m "feat(graphql): add GqlExecutive main orchestration class with mod
 - Create: `graphql/entrypoints/U_GQLSERVICE.tlpp`
 
 **Interfaces:**
-- Exposed as Entry Point `U_GQLSERVICE`
+- Exposed as an Entry Point `U_GQLSERVICE`
 - HTTP method: `GET` (via existing `@Get` annotation pattern)
 - Path: `/graphql`
 - Query param: `query` (the GraphQL query string)
@@ -2431,7 +2431,7 @@ Execute the TIR test suite:
 pytest tests/tir/test_graphql_sa1.tir -v
 pytest tests/tir/test_graphql_sb1.tir -v
 ```
-Expected: all tests pass (assuming valid test data in environment).
+Expected: all tests pass (assuming valid test data in the environment).
 
 - [ ] **Step 4: Commit**
 
@@ -2458,7 +2458,7 @@ Write `graphql/README.md`:
 ```markdown
 # GraphQL — Motor GraphQL Nativo
 
-Implementacao de um motor GraphQL completo, embarcado no appserver desenvolvido inteiramente em X-Polio.
+Implementacao de um motor GraphQL completo, embarcado no appserver, desenvolvido inteiramente em X-Polio.
 
 ## Visao Geral
 
@@ -2613,7 +2613,7 @@ Write `graphql/DEPLOY.md`:
 
 ## Pré-requisitos
 
-- ou superior
+- Servidor de aplicação 12.1.2510 ou superior
 - Appserver configurado com suporte a REST
 - X-Polio compiler disponivel
 - Tabelas SA1, SB1, SC5 presentes no banco de dados

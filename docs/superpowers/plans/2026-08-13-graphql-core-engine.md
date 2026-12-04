@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Replace the legacy static-schema GraphQL server with a new X-Polio engine that exposes data dictionary (SX2/SX3/SX9) as a dynamic, lazily-cached GraphQL schema, with deny-list + permission-hook access control, filtered/paginated queries, and SX9-driven nested relationships.
+**Goal:** Replace the legacy static-schema GraphQL server with a new X-Polio engine that exposes the data dictionary (SX2/SX3/SX9) as a dynamic, lazily-cached GraphQL schema, with deny-list + permission-hook access control, filtered/paginated queries, and SX9-driven nested relationships.
 
 **Architecture:** A layered pipeline — `dictionary-reader` (raw SX2/SX3/SX9 access) → `access-control` (deny-list + permission stub) → `schema-provider` (lazy cached GraphQL types) → `lexer`/`parser` (GraphQL text → AST) → `validator` (AST vs schema) → `query-builder` (AST → bound SQL) → `executor` (orchestrates everything, resolves nested relations, builds the JSON response). A single REST entry point (`GQLSERVICE`) fronts it all.
 
@@ -815,7 +815,7 @@ Expected: compile succeeds.
 
 /*/{Protheus.doc}
 GQLSERVICE
-Dynamic GraphQL REST endpoint over data dictionary.
+Dynamic GraphQL REST endpoint over the data dictionary.
 GET /rest/graphql              -> schema type names (deny-list applied)
 GET /rest/graphql?type=<TABLE> -> full type detail for one table
 GET /rest/graphql?query=<...>  -> full query execution (Task 9)
@@ -1984,7 +1984,7 @@ namespace custom.backoffice.graphql
       never raw string concatenation of client-supplied values.
       ponytail: pagination uses ROW_NUMBER() OVER (ORDER BY <SIX order 1>)
       wrapped in a subquery — portable across the SQL Server/Oracle/
-      PostgreSQL backends targets. Add cursor pagination if
+      PostgreSQL backends the ERP targets. Add cursor pagination if
       offset-based paging on huge tables becomes a measured bottleneck.
 /@*/
 class GqlQueryBuilder
@@ -2565,7 +2565,7 @@ Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>"
 ```markdown
 # GraphQL Core Engine
 
-Dynamic GraphQL server over data dictionary (SX2/SX3/SX9),
+Dynamic GraphQL server over the data dictionary (SX2/SX3/SX9),
 running as a X-Polio AppServer REST entry point.
 
 ## Endpoint

@@ -119,7 +119,7 @@ method fromJson(oRow as json) as object class GqlSdkSA1
 Campos numericos/logicos: `fromJson` le o valor cru do JSON (`Int`/
 `Float` do GraphQL ja chegam como `N` X-Polio via o parser JSON nativo,
 `Boolean` como `L`) - sem coercao extra, o parser JSON do proprio
-(`JsonObject()`) ja entrega o tipo certo.
+servidor (`JsonObject()`) ja entrega o tipo certo.
 
 ## Testes (TIR/Python)
 

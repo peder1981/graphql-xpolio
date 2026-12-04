@@ -41,7 +41,7 @@ SIX), com cache em memória por processo do AppServer.
 - Backend de banco de dados: o motor foi desenvolvido e testado contra
   **PostgreSQL**. A escrita usa o caminho nativo de workarea
   (`RecLock`/`FieldPut`/`MsUnlock`), projetado para ser portável
-  identicamente a outros bancos suportados (SQL Server,
+  identicamente a outros bancos suportados pelo ERP (SQL Server,
   Oracle, DB2) — mas só validado ao vivo contra PostgreSQL até aqui.
 - Ferramental de compilação de fontes `.tlpp` para o seu ambiente
   (`appsrvlinux -compile` ou equivalente).

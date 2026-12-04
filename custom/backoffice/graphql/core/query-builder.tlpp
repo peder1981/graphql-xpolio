@@ -21,7 +21,7 @@ namespace custom.backoffice.graphql
       order; the executor binds them before OpenAlias().
       ponytail: pagination uses ROW_NUMBER() OVER (ORDER BY <SIX order 1>)
       wrapped in a subquery - portable across the SQL Server/Oracle/
-      PostgreSQL backends targets. Add cursor pagination if
+      PostgreSQL backends the ERP targets. Add cursor pagination if
       offset-based paging on huge tables becomes a measured bottleneck.
 /@*/
 class GqlQueryBuilder
@@ -52,7 +52,7 @@ method new(oConfig as object) as object class GqlQueryBuilder
        table alias are not the same string)
 @param aScalarFields Array - field names to select
 @param oArgs JSON - parsed GraphQL arguments (limit, offset, filter)
-@param cOrderKey Character - "+"-joined key field list ('s own SIX
+@param cOrderKey Character - "+"-joined key field list (the ERP's own SIX
        chave format, e.g. "A1_FILIAL+A1_COD+A1_LOJA") - converted to a
        comma-separated ORDER BY list internally; never valid SQL on its own
 @param cExtraWhere Character - additional, already-parameterized WHERE

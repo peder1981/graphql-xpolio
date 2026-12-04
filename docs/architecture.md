@@ -117,7 +117,7 @@ valer, com `OR` entre os grupos do usuário — basta um grupo liberar a
 tabela para autorizar.
 
 Neste ambiente de teste específico (dicionário minimalista, sem SM0
-completo), `Security=1` faz o próprio pipeline nativo
+completo), `Security=1` faz o próprio pipeline nativo do servidor
 travar com HTTP 500 antes do código deste projeto rodar — confirmado ao
 vivo, revertido para `Security=0`. A ativação de ponta a ponta
 (`Security=1` + `authEnforced: true`) permanece não validada aqui;
