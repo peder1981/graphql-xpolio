@@ -145,3 +145,7 @@ decisão tomada com o operador em vez do "Console X-Polio"/Angular
 originalmente previsto) foram validados ao vivo sem ressalvas. Veja as
 specs de design (`docs/superpowers/specs/`) para o histórico completo
 de decisões de cada sub-projeto.
+
+## Licença
+
+Este projeto está licenciado sob a GNU Affero General Public License v3.0 (AGPLv3) — veja o arquivo [LICENSE](LICENSE).
